@@ -41,6 +41,10 @@
 		3C4752BB1550CA13E3D4E2C3 /* NativeGateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EEF5767F024ACF0EB8039F /* NativeGateStore.swift */; };
 		B01A8A9849A9D68A7A3FF71F /* NativeGateShielding.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE1E628B9CC02A43786BC1B6 /* NativeGateShielding.swift */; };
 		CC918B953ED3B738C017E8F7 /* GateShieldConfigurationExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 700A2CC0115C03ACD5388C62; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3EE099BA1EDF4418B8CCA42F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AE859DE131D640D8B691275B /* PrivacyInfo.xcprivacy */; };
+		36D56BE7486C45EB9958C57A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EF5CA3FFA61F4DBDA9078226 /* PrivacyInfo.xcprivacy */; };
+		4DA6A90395E840B38B617908 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F7394A6FAFB3402B833097BB /* PrivacyInfo.xcprivacy */; };
+		C7A05EA526564858B0771EB2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8ADD89AB09D544CAADD36372 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -132,6 +136,10 @@
 		A869F8827B9BC09CE3061552 /* GateShieldConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GateShieldConfiguration.swift; sourceTree = "<group>"; };
 		52678DC1CC67D633B981A3CD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9C0240F79D934328296C1A1A /* GateShieldConfiguration.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GateShieldConfiguration.entitlements; sourceTree = "<group>"; };
+		AE859DE131D640D8B691275B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		EF5CA3FFA61F4DBDA9078226 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F7394A6FAFB3402B833097BB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8ADD89AB09D544CAADD36372 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -214,6 +222,7 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				AE859DE131D640D8B691275B /* PrivacyInfo.xcprivacy */,
 				E3D3FC44303B3383006A23CD /* Runner.entitlements */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
@@ -270,6 +279,7 @@
 		6208BE9C1A9A4E8422CC75A4 /* GateMonitor */ = {
 			isa = PBXGroup;
 			children = (
+				EF5CA3FFA61F4DBDA9078226 /* PrivacyInfo.xcprivacy */,
 				B8B8ED32A5153FF51988A857 /* GateMonitor.swift */,
 				71D911BA72AEAAB77F5A1A21 /* Info.plist */,
 				6BBDFDE5ED544932AEBB4AA9 /* GateMonitor.entitlements */,
@@ -280,6 +290,7 @@
 		D7158F5BD8B4BB80B13EBE22 /* GateShieldAction */ = {
 			isa = PBXGroup;
 			children = (
+				F7394A6FAFB3402B833097BB /* PrivacyInfo.xcprivacy */,
 				58B0535716CDF823B92DC97B /* GateShieldAction.swift */,
 				A13C40A42C4C8844538D24B6 /* Info.plist */,
 				9AEA6771A48B95D87D5AE14F /* GateShieldAction.entitlements */,
@@ -290,6 +301,7 @@
 		68480217A379C075869B860C /* GateShieldConfiguration */ = {
 			isa = PBXGroup;
 			children = (
+				8ADD89AB09D544CAADD36372 /* PrivacyInfo.xcprivacy */,
 				A869F8827B9BC09CE3061552 /* GateShieldConfiguration.swift */,
 				52678DC1CC67D633B981A3CD /* Info.plist */,
 				9C0240F79D934328296C1A1A /* GateShieldConfiguration.entitlements */,
@@ -441,6 +453,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3EE099BA1EDF4418B8CCA42F /* PrivacyInfo.xcprivacy in Resources */,
+
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
@@ -448,9 +462,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F2AC7EC16F5721462819DB97 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		FBCED61C4EB98F4AD104C9F3 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		C2BBC1DD241DDDDABE899310 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		F2AC7EC16F5721462819DB97 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				36D56BE7486C45EB9958C57A /* PrivacyInfo.xcprivacy in Resources */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		FBCED61C4EB98F4AD104C9F3 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				4DA6A90395E840B38B617908 /* PrivacyInfo.xcprivacy in Resources */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		C2BBC1DD241DDDDABE899310 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				C7A05EA526564858B0771EB2 /* PrivacyInfo.xcprivacy in Resources */,
+			); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */

@@ -213,7 +213,7 @@ void main() {
         find.byKey(ValueKey('share_report_${feedback.reports.single.id}')),
         findsOneWidget,
       );
-      expect(find.byKey(const Key('email_support_draft')), findsNothing);
+      expect(find.byKey(const Key('email_support_draft')), findsOneWidget);
       expect(find.byKey(const Key('feedback_zalo_community')), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
