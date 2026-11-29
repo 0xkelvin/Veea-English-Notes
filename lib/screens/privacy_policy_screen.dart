@@ -49,6 +49,18 @@ class PrivacyPolicyScreen extends StatelessWidget {
             ),
             const SizedBox(height: PixelMetrics.space4),
             const _PolicySection(
+              icon: Icons.business_outlined,
+              title: 'Who operates Veea',
+              paragraphs: [
+                'Veea English is operated by CÔNG TY TNHH BLULEAP '
+                    '(BLULEAP COMPANY LIMITED), trading as BluLeap AI. '
+                    'Tax ID: 0318971941.',
+                'Registered address: Tầng 14, Tòa Nhà HM Town, '
+                    '412 Nguyễn Thị Minh Khai, Phường Bàn Cờ, '
+                    'Thành phố Hồ Chí Minh, Việt Nam.',
+              ],
+            ),
+            const _PolicySection(
               icon: Icons.book_outlined,
               title: 'Your words stay on this device',
               paragraphs: [
@@ -100,12 +112,12 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     'sign out, or request deletion of your online account. '
                     'For other account-data requests, use the support contact '
                     'in the app or its App Store listing.',
-                'This release is free. If you previously purchased Veea Pro, '
-                    'those purchases were processed by Apple through '
-                    'the App Store. Veea does not receive your payment card '
-                    'details. When purchase verification is enabled, Apple '
-                    'purchase records are verified with the configured Veea '
-                    'service to keep your access accurate.',
+                'Optional Veea Pro purchases are processed by Apple through the App Store. '
+                    'Veea does not receive your payment card details. Purchase '
+                    'and Restore Purchases do not require a Veea account. '
+                    'If you purchase while signed in, verification records '
+                    'can be associated with your Veea account. Deleting that '
+                    'account does not refund or revoke an Apple-managed purchase.',
               ],
             ),
             const _PolicySection(
@@ -117,6 +129,19 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 'Veea cannot read your messages or browsing history, and '
                     'Screen Time selections are never used for advertising or '
                     'marketing.',
+              ],
+            ),
+            const _PolicySection(
+              icon: Icons.document_scanner_outlined,
+              title: 'Photo scanning on this device',
+              paragraphs: [
+                'On iOS, Apple Vision recognizes text from camera photos '
+                    'and selected images on this device. Veea does not send '
+                    'the image or recognition output to an external '
+                    'recognition service.',
+                'Only content you explicitly use for online lookup or '
+                    'attach to feedback is shared as described in those '
+                    'sections of this policy.',
               ],
             ),
             const _PolicySection(
@@ -144,6 +169,25 @@ class PrivacyPolicyScreen extends StatelessWidget {
                     'share or send them.',
                 'Saved vocabulary words, account IDs, and sign-in credentials '
                     'are not added automatically to feedback drafts.',
+              ],
+            ),
+            const _PolicySection(
+              icon: Icons.delete_outline,
+              title: 'Retention and account deletion',
+              paragraphs: [
+                'Request deletion in Settings → Account and verify it with '
+                    'the fresh code sent to your email. Request acceptance '
+                    'is different from completed deletion. Your local notebook '
+                    'is kept; manage local words separately.',
+                'Minimized security records, legally required records, and '
+                    'backups can remain for their necessary retention period. '
+                    'Email and online lookup providers follow their own '
+                    'retention policies. Resend reports United States storage '
+                    'and 30-day email/log retention on its Free, Pro, and Scale '
+                    'plans; other plans and backups have separate rules.',
+                'Contact support for access, correction, deletion, or '
+                    'questions about your data. Never send passwords or '
+                    'one-time codes to support.',
               ],
             ),
             PixelBox(

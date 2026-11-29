@@ -89,10 +89,11 @@ class AppConfig {
     }());
   }
 
-  /// Optional external HTTPS privacy policy URL supplied at build time.
-  /// Empty by default so builds never point to an unverified address.
+  /// Published public policy. A build may override it for its service operator.
   static const String _compiledPrivacyPolicyUrl = String.fromEnvironment(
     'VEEA_PRIVACY_POLICY_URL',
+    defaultValue:
+        'https://veea-english-support.airy-mars-3498.chatgpt.site/privacy/',
   );
   static String? _privacyPolicyUrlOverride;
   static Uri? get privacyPolicyUri => parseTrustedHttpsUrl(
@@ -107,10 +108,10 @@ class AppConfig {
     }());
   }
 
-  /// Optional support mailbox supplied at build time.
-  /// Empty by default so builds never advertise an unverified support email.
+  /// Owner-supplied public BluLeap contact, overridable for a service operator.
   static const String _compiledSupportEmail = String.fromEnvironment(
     'VEEA_SUPPORT_EMAIL',
+    defaultValue: 'viet.mai@bluleap.ai',
   );
   static String? _supportEmailOverride;
   static String? get supportEmail =>

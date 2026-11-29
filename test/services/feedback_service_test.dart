@@ -18,10 +18,11 @@ void main() {
   });
 
   group('Support and privacy build config validation', () {
-    test('defaults keep external URLs, support email, and legacy feedback off', () {
-      expect(AppConfig.privacyPolicyUri, isNull);
-      expect(AppConfig.privacyPolicyUrl, isNull);
-      expect(AppConfig.supportEmail, isNull);
+    test('published contacts are available while legacy feedback stays off', () {
+      expect(AppConfig.privacyPolicyUri?.scheme, 'https');
+      expect(AppConfig.privacyPolicyUrl,
+          'https://veea-english-support.airy-mars-3498.chatgpt.site/privacy/');
+      expect(AppConfig.supportEmail, 'viet.mai@bluleap.ai');
       expect(AppConfig.isFeedbackDeliveryEnabled, isFalse);
 
       // Enabling the Go account service alone must NOT enable legacy feedback delivery.
@@ -260,6 +261,7 @@ void main() {
         },
       );
 
+      AppConfig.overrideSupportEmail('');
       final unconfigured = await FeedbackService.openEmailDraft(
         const FeedbackDraft(kind: 'bug', message: 'No mailbox configured.'),
       );

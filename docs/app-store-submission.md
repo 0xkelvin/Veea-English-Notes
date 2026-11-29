@@ -3,6 +3,8 @@
 Release preparation for the owner-selected 28 November 2026 model.
 See the [product matrix](pro-99k-model.md) and [release instructions](first-paid-release.md).
 
+Public Privacy Policy and Support URLs, operator details and remaining release gates: [28 November handoff](app-store-handoff-20261128.md).
+
 ## App Store metadata
 
 - Product: **Veea Pro Lifetime**. Non-Consumable, `com.nintran.veeaEnglishApp.pro`.

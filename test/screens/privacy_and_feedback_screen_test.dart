@@ -51,8 +51,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     AppConfig.overrideBaseUrl(null);
     AppConfig.overrideFeedbackDelivery(null);
-    AppConfig.overridePrivacyPolicyUrl(null);
-    AppConfig.overrideSupportEmail(null);
+    AppConfig.overridePrivacyPolicyUrl('');
+    AppConfig.overrideSupportEmail('');
     AppConfig.overrideZaloCommunityUrl(null);
     FeedbackService.overrideHandlers();
 
@@ -119,6 +119,40 @@ void main() {
   }
 
   group('PrivacyPolicyScreen', () {
+    testWidgets('published operator defaults open the public policy', (
+      tester,
+    ) async {
+      AppConfig.overridePrivacyPolicyUrl(null);
+      AppConfig.overrideSupportEmail(null);
+      expect(AppConfig.supportEmail, 'viet.mai@bluleap.ai');
+      Uri? opened;
+      FeedbackService.overrideHandlers(
+        launch: (uri, {required mode}) async {
+          opened = uri;
+          return true;
+        },
+      );
+      await tester.pumpWidget(wrap(const PrivacyPolicyScreen()));
+      await tester.pumpAndSettle();
+      expect(find.text('Who operates Veea'), findsOneWidget);
+      expect(find.textContaining('This release is free.'), findsNothing);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('open_external_privacy_policy')),
+        500,
+      );
+      await tester.ensureVisible(
+        find.byKey(const Key('open_external_privacy_policy')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('open_external_privacy_policy')));
+      await tester.pumpAndSettle();
+      expect(
+        opened?.toString(),
+        'https://veea-english-support.airy-mars-3498.chatgpt.site/privacy/',
+      );
+      expect(opened?.scheme, 'https');
+    });
+
     testWidgets(
       'renders complete offline policy without invented external links or mailbox',
       (tester) async {
@@ -164,6 +198,10 @@ void main() {
         expect(find.textContaining('Camera:'), findsOneWidget);
         expect(find.textContaining('Photos:'), findsOneWidget);
         expect(find.text('Help and feedback'), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Service details and full online policy'),
+          500,
+        );
         expect(
           find.text('Service details and full online policy'),
           findsOneWidget,
@@ -220,17 +258,29 @@ void main() {
         await tester.pumpWidget(wrap(const PrivacyPolicyScreen()));
         await tester.pumpAndSettle();
 
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('open_external_privacy_policy')),
+          500,
+        );
         expect(
           find.byKey(const Key('open_external_privacy_policy')),
           findsOneWidget,
         );
         expect(find.text('support@example.test'), findsOneWidget);
 
+        await tester.ensureVisible(
+          find.byKey(const Key('open_external_privacy_policy')),
+        );
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('open_external_privacy_policy')));
         await tester.pumpAndSettle();
         expect(openedUri?.toString(), 'https://example.test/privacy');
 
         shouldLaunchSucceed = false;
+        await tester.ensureVisible(
+          find.byKey(const Key('open_external_privacy_policy')),
+        );
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('open_external_privacy_policy')));
         await tester.pumpAndSettle();
         expect(
